@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Navidad! • Tu Regalo Especial</title>
+  <!-- Tailwind CSS para diseño fluido y responsivo -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías elegantes para estética navideña crema/dorado/rojo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#FAF4EA',
+            marfil: '#FFFDF9',
+            rojo: '#7A161D',
+            rojoOscuro: '#520C11',
+            oro: '#C59B43',
+            oroClaro: '#E8D090',
+            tinta: '#2B1B17',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Fondo sutil con brillo cálido y textura festiva */
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(197, 155, 67, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(122, 22, 29, 0.12), transparent 45%),
+        linear-gradient(180deg, #FAF4EA 0%, #F4E9D6 100%);
+      color: #2B1B17;
+      min-height: 100vh;
+    }
+
+    /* Marco dorado decorativo */
+    .borde-dorado {
+      border: 1px solid rgba(197, 155, 67, 0.55);
+      box-shadow:
+        0 18px 45px rgba(82, 12, 17, 0.12),
+        inset 0 0 0 1px rgba(255, 253, 249, 0.7);
+    }
+
+    /* Animación suave de entrada */
+    @keyframes subirSuave {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .anim-entrada {
+      animation: subirSuave 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Destellos sutiles en portada */
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .flotar {
+      animation: flotar 3.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rojo selection:text-marfil">
+
+  <!-- Contenedor principal centrado para móvil y escritorio -->
+  <main class="mx-auto w-full max-w-xl px-4 py-6 sm:py-10">
+
+    <!-- =========================================================
+         1. PORTADA TIPO SOBRE
+         ========================================================= -->
+    <section id="portada" class="anim-entrada relative overflow-hidden rounded-3xl bg-marfil borde-dorado p-6 sm:p-9 text-center">
+      <!-- Solapa decorativa superior tipo sobre -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-rojo/10 to-transparent"></div>
+
+      <!-- Destellos superiores -->
+      <div class="relative flex items-center justify-center gap-3 text-oro text-sm tracking-widest mb-3">
+        <span>✦</span>
+        <span class="uppercase text-xs font-semibold tracking-[0.22em] text-rojo">Edición Navideña</span>
+        <span>✦</span>
+      </div>
+
+      <!-- Ícono central -->
+      <div class="relative mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-rojo to-rojoOscuro text-4xl text-oroClaro shadow-lg ring-4 ring-oro/25 flotar">
+        🎁
+      </div>
+
+      <p class="relative text-xs sm:text-sm uppercase tracking-[0.2em] text-oro font-semibold mb-1">
+        Una sorpresa especial para ti
+      </p>
+      <h1 class="relative font-serif text-4xl sm:text-5xl font-bold text-rojo leading-tight mb-3">
+        ¡Feliz Navidad!
+      </h1>
+
+      <div class="relative flex items-center justify-center gap-2 text-oro mb-4">
+        <span class="h-px w-12 bg-oro/50"></span>
+        <span class="text-sm">✦</span>
+        <span class="h-px w-12 bg-oro/50"></span>
+      </div>
+
+      <p class="relative mx-auto max-w-md text-sm sm:text-base text-tinta/85 leading-relaxed mb-7">
+        Tienes un regalo especial esperando por ti. Abre este sobre para descubrir las instrucciones y elegir tu premio.
+      </p>
+
+      <button
+        id="btnAbrirRegalo"
+        type="button"
+        class="relative w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rojo via-[#8F1B23] to-rojoOscuro px-8 py-4 text-base font-semibold text-marfil shadow-lg shadow-rojo/25 transition active:scale-[0.98] hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-oro"
+      >
+        <span>Abrir mi regalo ✨</span>
+      </button>
+
+      <p class="relative mt-7 text-xs text-tinta/60 tracking-wide">
+        Con mucho cariño para ti • Navidad
+      </p>
+    </section>
+
+    <!-- =========================================================
+         CONTENIDO INTERACTIVO (INSTRUCCIONES + PREMIOS + RESPALDO)
+         ========================================================= -->
+    <div id="contenidoRegalo" class="hidden space-y-6">
+
+      <!-- Encabezado compacto con opción de volver al sobre -->
+      <div class="flex items-center justify-between px-1">
+        <button
+          id="btnVolverSobre"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-marfil/80 px-3.5 py-2 text-xs font-semibold text-rojo border border-oro/40 shadow-sm active:scale-95"
+        >
+          <span>← Ver sobre</span>
+        </button>
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-oro">
+          ✦ Vale Navideño ✦
+        </span>
+      </div>
+
+      <!-- 2. INSTRUCCIONES DE TU REGALO -->
+      <section class="anim-entrada rounded-3xl bg-marfil borde-dorado p-6 sm:p-7">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-rojo/10 text-rojo text-lg">📜</span>
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-oro font-semibold">Antes de elegir</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-rojo leading-none">
+              Instrucciones de tu Regalo
+            </h2>
+          </div>
+        </div>
+
+        <ol class="space-y-3 text-sm sm:text-base text-tinta/90">
+          <li class="flex items-start gap-3 rounded-2xl bg-crema/80 p-3.5 border border-oro/25">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rojo text-xs font-bold text-marfil mt-0.5">1</span>
+            <span>Solo se debe elegir un premio canjeable.</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-2xl bg-crema/80 p-3.5 border border-oro/25">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rojo text-xs font-bold text-marfil mt-0.5">2</span>
+            <span>Válido para canjear a partir del 6 de enero.</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-2xl bg-crema/80 p-3.5 border border-oro/25">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rojo text-xs font-bold text-marfil mt-0.5">3</span>
+            <span>No canjeable los días domingos.</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 3. PREMIOS CANJEABLES -->
+      <section class="anim-entrada rounded-3xl bg-marfil borde-dorado p-6 sm:p-7">
+        <div class="text-center mb-5">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-oro font-semibold mb-1">Toca una tarjeta</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-rojo">
+            Premios Canjeables
+          </h2>
+          <p class="text-xs sm:text-sm text-tinta/70 mt-1">
+            Selecciona tu favorita para preparar tu confirmación.
+          </p>
+        </div>
+
+        <div id="gridPremios" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Las tarjetas se generan con JS desde el arreglo de premios -->
+        </div>
+      </section>
+
+      <!-- 5. SECCIÓN DISCRETA COLAPSABLE: TARJETAS ORIGINALES (RESPALDO) -->
+      <section class="rounded-2xl bg-marfil/85 border border-oro/35 overflow-hidden">
+        <button
+          id="btnToggleRespaldo"
+          type="button"
+          aria-expanded="false"
+          class="flex w-full items-center justify-between px-5 py-3.5 text-left text-xs sm:text-sm font-semibold text-rojo/90 hover:bg-crema/60 transition"
+        >
+          <span class="flex items-center gap-2">
+            <span>🖼️</span>
+            <span>Ver tarjetas originales</span>
+          </span>
+          <span id="iconoChevron" class="text-oro transition-transform duration-200">▾</span>
+        </button>
+
+        <div id="panelRespaldo" class="hidden border-t border-oro/25 bg-crema/60 px-5 py-4 text-xs sm:text-sm text-tinta/85 space-y-3">
+          <p class="leading-relaxed">
+            Si deseas mostrar tus imágenes originales como respaldo, sube <strong>image_2bd037.jpg</strong> y <strong>image_6de679.jpg</strong> en la misma carpeta raíz de tu repositorio de GitHub (junto a <code class="rounded bg-marfil px-1.5 py-0.5 text-rojo">index.html</code>).
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <figure class="rounded-xl bg-marfil p-2.5 border border-oro/30 text-center">
+              <img
+                src="image_2bd037.jpg"
+                alt="Tarjeta original de instrucciones"
+                class="w-full h-32 object-cover rounded-lg mb-1.5 bg-crema"
+                onerror="this.replaceWith(crearAvisoImagen('image_2bd037.jpg'))"
+              />
+              <figcaption class="text-[11px] text-tinta/70 font-medium">image_2bd037.jpg</figcaption>
+            </figure>
+
+            <figure class="rounded-xl bg-marfil p-2.5 border border-oro/30 text-center">
+              <img
+                src="image_6de679.jpg"
+                alt="Tarjeta original de premios canjeables"
+                class="w-full h-32 object-cover rounded-lg mb-1.5 bg-crema"
+                onerror="this.replaceWith(crearAvisoImagen('image_6de679.jpg'))"
+              />
+              <figcaption class="text-[11px] text-tinta/70 font-medium">image_6de679.jpg</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <footer class="text-center text-xs text-tinta/60 pb-4">
+        Con mucho cariño para ti • Navidad
+      </footer>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       4. MODAL / RESUMEN DE "TU ELECCIÓN NAVIDEÑA"
+       ========================================================= -->
+  <div
+    id="modalEleccion"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-rojoOscuro/60 backdrop-blur-xs p-0 sm:p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tituloModal"
+  >
+    <div class="anim-entrada relative w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-marfil borde-dorado p-6 sm:p-7 shadow-2xl">
+      <!-- Botón cerrar -->
+      <button
+        id="btnCerrarModal"
+        type="button"
+        aria-label="Cerrar resumen"
+        class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-crema text-rojo font-bold border border-oro/40 active:scale-95"
+      >
+        ✕
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-rojo/10 text-2xl">
+          🎁
+        </div>
+        <h3 id="tituloModal" class="font-serif text-3xl font-bold text-rojo">
+          Tu elección navideña
+        </h3>
+      </div>
+
+      <div class="rounded-2xl bg-crema border border-oro/40 p-4 space-y-2 mb-5">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-oro font-semibold">Premio elegido</p>
+        <p id="resumenPremio" class="font-serif text-2xl font-bold text-rojo leading-snug"></p>
+        <p id="resumenDescripcion" class="text-sm text-tinta/85 leading-relaxed"></p>
+        <div class="pt-2 border-t border-oro/25">
+          <p class="text-xs font-medium text-rojo/90">
+            Canjeable a partir del 6 de enero • Excepto domingos
+          </p>
+        </div>
+      </div>
+
+      <!-- Aviso de copiado -->
+      <div
+        id="avisoCopiado"
+        class="hidden mb-4 rounded-xl bg-emerald-50 border border-emerald-300 px-4 py-2.5 text-center text-sm font-semibold text-emerald-800"
+      >
+        ✓ ¡Mensaje copiado al portapapeles!
+      </div>
+
+      <!-- Acciones -->
+      <div class="flex flex-col gap-2.5">
+        <a
+          id="btnConfirmarWhatsApp"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#1F8A4C] hover:bg-[#19733F] px-5 py-3.5 text-base font-semibold text-white shadow-md transition active:scale-[0.98]"
+        >
+          <span>Confirmar por WhatsApp 💬</span>
+        </a>
+
+        <button
+          id="btnCopiarMensaje"
+          type="button"
+          class="flex w-full items-center justify-center gap-2 rounded-2xl bg-crema hover:bg-oro/15 border border-oro/60 px-5 py-3.5 text-sm font-semibold text-rojo transition active:scale-[0.98]"
+        >
+          <span>Copiar mensaje 📋</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Catálogo de premios canjeables
+    const PREMIOS = [
+      {
+        id: 1,
+        emoji: '🏖️',
+        titulo: 'Salida a la Playa + Picnic',
+        descripcion: 'Un día de sol, mar y deliciosa comida al aire libre'
+      },
+      {
+        id: 2,
+        emoji: '🎬',
+        titulo: 'Día de Cine',
+        descripcion: 'Tus películas favoritas con palomitas y buena compañía'
+      },
+      {
+        id: 3,
+        emoji: '🍽️',
+        titulo: 'Comida en Restaurant',
+        descripcion: 'Una cena o almuerzo especial en tu restaurante favorito'
+      },
+      {
+        id: 4,
+        emoji: '💆‍♀️',
+        titulo: 'Día de Masaje',
+        descripcion: 'Un momento de relajación total, descanso y bienestar'
+      }
+    ];
+
+    let premioSeleccionado = null;
+
+    // Referencias DOM
+    const portada = document.getElementById('portada');
+    const contenidoRegalo = document.getElementById('contenidoRegalo');
+    const gridPremios = document.getElementById('gridPremios');
+    const modalEleccion = document.getElementById('modalEleccion');
+    const resumenPremio = document.getElementById('resumenPremio');
+    const resumenDescripcion = document.getElementById('resumenDescripcion');
+    const btnConfirmarWhatsApp = document.getElementById('btnConfirmarWhatsApp');
+    const btnCopiarMensaje = document.getElementById('btnCopiarMensaje');
+    const avisoCopiado = document.getElementById('avisoCopiado');
+
+    // Renderizar tarjetas de premios
+    function renderPremios() {
+      gridPremios.innerHTML = PREMIOS.map((premio) => {
+        const activa = premioSeleccionado && premioSeleccionado.id === premio.id;
+        return `
+          <button
+            type="button"
+            data-premio-id="${premio.id}"
+            class="tarjeta-premio group relative flex flex-col items-start text-left rounded-2xl p-4 transition active:scale-[0.98] border ${
+              activa
+                ? 'bg-rojo text-marfil border-oro ring-2 ring-oro/60 shadow-lg'
+                : 'bg-crema/90 text-tinta border-oro/40 hover:border-rojo/50 hover:bg-marfil'
+            }"
+          >
+            <div class="flex w-full items-center justify-between mb-2">
+              <span class="text-2xl">${premio.emoji}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full ${
+                activa ? 'bg-oro text-rojoOscuro' : 'bg-rojo/10 text-rojo'
+              }">
+                #${premio.id}
+              </span>
+            </div>
+            <h3 class="font-serif text-xl font-bold leading-snug mb-1 ${
+              activa ? 'text-oroClaro' : 'text-rojo'
+            }">
+              ${premio.titulo}
+            </h3>
+            <p class="text-xs sm:text-sm leading-relaxed ${
+              activa ? 'text-marfil/90' : 'text-tinta/75'
+            }">
+              ${premio.descripcion}
+            </p>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.tarjeta-premio').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.premioId);
+          const elegido = PREMIOS.find((p) => p.id === id);
+          if (elegido) {
+            abrirModalConPremio(elegido);
+          }
+        });
+      });
+    }
+
+    // Construir mensaje para WhatsApp y portapapeles
+    function construirMensaje(premio) {
+      return [
+        '¡Feliz Navidad! 🎁✨',
+        `Mi elección navideña es: ${premio.id}. ${premio.titulo}`,
+        `(${premio.descripcion})`,
+        'Canjeable a partir del 6 de enero • Excepto domingos.'
+      ].join('\n');
+    }
+
+    // Abrir modal con resumen y enlace wa.me
+    function abrirModalConPremio(premio) {
+      premioSeleccionado = premio;
+      renderPremios();
+
+      resumenPremio.textContent = `${premio.id}. ${premio.titulo}`;
+      resumenDescripcion.textContent = premio.descripcion;
+      avisoCopiado.classList.add('hidden');
+
+      const mensaje = construirMensaje(premio);
+      btnConfirmarWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+
+      modalEleccion.classList.remove('hidden');
+      modalEleccion.classList.add('flex');
+    }
+
+    // Cerrar modal
+    function cerrarModal() {
+      modalEleccion.classList.add('hidden');
+      modalEleccion.classList.remove('flex');
+    }
+
+    // Copiar mensaje (con fallback para iOS/iFrame)
+    async function copiarMensaje() {
+      if (!premioSeleccionado) return;
+      const mensaje = construirMensaje(premioSeleccionado);
+      let copiado = false;
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(mensaje);
+          copiado = true;
+        }
+      } catch (_) {
+        copiado = false;
+      }
+
+      if (!copiado) {
+        const area = document.createElement('textarea');
+        area.value = mensaje;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          copiado = document.execCommand('copy');
+        } catch (_) {
+          copiado = false;
+        }
+        document.body.removeChild(area);
+      }
+
+      if (copiado) {
+        avisoCopiado.textContent = '✓ ¡Mensaje copiado al portapapeles!';
+        avisoCopiado.classList.remove('hidden');
+      }
+    }
+
+    // Helper para respaldo de imágenes si aún no se suben al repo
+    function crearAvisoImagen(nombreArchivo) {
+      const div = document.createElement('div');
+      div.className = 'flex h-32 w-full flex-col items-center justify-center rounded-lg border border-dashed border-oro/60 bg-crema px-2 text-[11px] text-tinta/70 mb-1.5';
+      div.innerHTML = `<span class="font-semibold text-rojo mb-0.5">Sin imagen aún</span><span>Sube ${nombreArchivo}</span>`;
+      return div;
+    }
+
+    // Eventos de navegación
+    document.getElementById('btnAbrirRegalo').addEventListener('click', () => {
+      portada.classList.add('hidden');
+      contenidoRegalo.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btnVolverSobre').addEventListener('click', () => {
+      contenidoRegalo.classList.add('hidden');
+      portada.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btnCerrarModal').addEventListener('click', cerrarModal);
+    modalEleccion.addEventListener('click', (e) => {
+      if (e.target === modalEleccion) cerrarModal();
+    });
+
+    btnCopiarMensaje.addEventListener('click', copiarMensaje);
+
+    // Toggle sección discreta de respaldo
+    const btnToggleRespaldo = document.getElementById('btnToggleRespaldo');
+    const panelRespaldo = document.getElementById('panelRespaldo');
+    const iconoChevron = document.getElementById('iconoChevron');
+
+    btnToggleRespaldo.addEventListener('click', () => {
+      const estaAbierto = !panelRespaldo.classList.contains('hidden');
+      panelRespaldo.classList.toggle('hidden', estaAbierto);
+      btnToggleRespaldo.setAttribute('aria-expanded', String(!estaAbierto));
+      iconoChevron.style.transform = estaAbierto ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
+    // Inicializar
+    renderPremios();
+  </script>
+</body>
+</html>
